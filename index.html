@@ -1,758 +1,292 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Subhash Raut — Architecture Portfolio | studio.subhash</title>
+  <title>Subhash Kumar Raut — Architecture Portfolio | studio.subhash</title>
   <meta
     name="description"
-    content="Climate-responsive architecture portfolio by Subhash Raut — B.Arch thesis in Upper Manang, civic spaces, urban conservation, minimalist interiors, and parametric studies."
+    content="Architectural portfolio of Subhash Kumar Raut (studio.subhash), final-year B.Arch student at IOE, Pulchowk Campus, Tribhuvan University, Nepal. Focused on climate-responsive architecture and contemporary minimalism."
   />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Subhash Kumar Raut — Architecture Portfolio | studio.subhash" />
+  <meta
+    property="og:description"
+    content="Climate-responsive architecture, contemporary minimalism, and thoughtful detailing by Subhash Kumar Raut."
+  />
+  <meta property="og:url" content="https://rautsubhash.com.np/" />
+  <meta property="og:image" content="https://rautsubhash.com.np/assets/images/chitwan-exterior-dusk.jpg" />
+  <link rel="canonical" href="https://rautsubhash.com.np/" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
-  <!-- Scroll progress hairline -->
-  <div class="scroll-progress" aria-hidden="true">
-    <span id="scrollProgressBar"></span>
-  </div>
-
-  <!-- Navigation -->
-  <header class="site-header" id="siteHeader">
+  <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="#top" aria-label="studio.subhash home">
+      <a class="brand" href="index.html">
         <span class="brand-mark" aria-hidden="true"></span>
         <span>studio.subhash</span>
+        <span class="brand-sub">B.Arch · Pulchowk</span>
       </a>
 
-      <div class="header-clock" title="Local studio time in Kathmandu, Nepal">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span id="ktmClock">KTM · --:-- NPT</span>
-      </div>
-
       <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
-        <a href="#work">Work</a>
-        <a href="#climate-lab">Climate</a>
-        <a href="#process">Process</a>
-        <a href="#capabilities">Practice</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+        <a class="nav-link active" href="index.html" aria-current="page">Home</a>
+        <a class="nav-link" href="residence-chitwan.html">Work</a>
+        <a class="nav-link" href="about.html">About</a>
+        <a class="nav-link" href="software.html">Software</a>
+        <a class="nav-link" href="contact.html">Contact</a>
       </nav>
 
-      <div class="header-actions">
-        <button
-          class="icon-btn"
-          id="themeToggle"
-          type="button"
-          aria-label="Switch color theme"
-          title="Toggle light / dusk theme"
-        >
-          <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6">
-            <circle cx="12" cy="12" r="4.5" />
-            <path d="M12 2.5v2.5M12 19v2.5M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2.5 12H5M19 12h2.5M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
-          </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6">
-            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" />
-          </svg>
-        </button>
-
-        <button
-          class="menu-toggle"
-          id="menuToggle"
-          type="button"
-          aria-label="Open navigation menu"
-          aria-expanded="false"
-          aria-controls="siteNav"
-        >
-          <span></span>
-          <span></span>
-        </button>
-      </div>
+      <button
+        type="button"
+        class="menu-btn"
+        id="menuBtn"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="siteNav"
+      >
+        <span></span>
+        <span></span>
+      </button>
     </div>
   </header>
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
 
-  <main id="top">
-    <!-- Hero Section -->
+  <main>
+    <!-- Hero Introduction -->
     <section class="hero container">
-      <div class="hero-top reveal">
-        <div class="hero-copy">
-          <p class="eyebrow mono">
-            <span>27°40′N · 85°19′E</span>
+      <div class="hero-grid">
+        <div class="reveal">
+          <p class="eyebrow">
+            <span>Subhash Kumar Raut</span>
             <span class="sep">/</span>
-            <span>Architecture · Kathmandu, Nepal</span>
+            <span>IOE, Pulchowk Campus · Tribhuvan University</span>
           </p>
-          <h1>Climate-responsive spaces grounded in <em>context, craft,</em> and warmth.</h1>
-          <p class="sub">
-            Selected works by <strong>Subhash Raut</strong> — final-year B.Arch candidate at Pulchowk Campus, IOE. Exploring vernacular-modern mountain architecture, civic recreation, heritage conservation, and minimalist earth-toned interiors.
+          <h1 class="hero-title">
+            Architecture shaped by <em>climate, craft,</em> and quiet clarity.
+          </h1>
+          <p class="lead">
+            Final-year Bachelor of Architecture student in Nepal working toward climate-responsive residential architecture, contemporary minimalism, and thoughtful material detailing.
           </p>
-          <div class="hero-cta-row">
-            <a href="#work" class="btn btn-primary">Explore Selected Works <span aria-hidden="true">↓</span></a>
-            <button type="button" class="btn btn-ghost" id="openCvBtn">View CV Summary</button>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="residence-chitwan.html">
+              View Featured Project <span aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn-secondary" href="about.html">About &amp; Approach</a>
+          </div>
+
+          <div class="hero-meta-bar">
+            <div class="hero-meta-item">
+              <span class="micro-label">Academic Standing</span>
+              <strong>Final-Year B.Arch</strong>
+              <span>Pulchowk Campus, IOE</span>
+            </div>
+            <div class="hero-meta-item">
+              <span class="micro-label">Current Focus</span>
+              <strong>Residence in Chitwan</strong>
+              <span>Ongoing Design Study</span>
+            </div>
+            <div class="hero-meta-item">
+              <span class="micro-label">Domain</span>
+              <strong>rautsubhash.com.np</strong>
+              <span>studio.subhash</span>
+            </div>
           </div>
         </div>
 
-        <aside class="hero-note">
-          <span class="mono micro-label">CURRENTLY</span>
-          <p>Completing B.Arch final thesis <em>The Winter Refuge</em> (Ngawal, 3,660 m).</p>
-          <span class="availability-pill">
-            <span class="dot-live" aria-hidden="true"></span>
-            Available for collaborations
-          </span>
+        <!-- Portrait Container: Drop or replace your portrait at assets/images/subhash-portrait.jpg -->
+        <aside class="portrait-frame reveal">
+          <div class="portrait-media">
+            <img
+              src="assets/images/subhash-portrait.jpg"
+              alt="Portrait of Subhash Kumar Raut, final-year B.Arch student at Pulchowk Campus"
+              width="900"
+              height="1200"
+            />
+          </div>
+          <div class="portrait-caption">
+            <span>Subhash Kumar Raut</span>
+            <span>Pulchowk, Nepal</span>
+          </div>
         </aside>
       </div>
-
-      <!-- Featured Atmospheric Hero Visual -->
-      <div class="hero-stage reveal">
-        <div class="hero-image-wrap" id="heroParallax">
-          <img
-            id="heroStageImg"
-            src="Images/hero-banner.jpg"
-            alt="Contemporary vernacular-modern Himalayan mountain refuge at golden hour dusk in Upper Manang"
-          />
-          <div class="hero-image-overlay"></div>
-          <div class="hero-stage-caption">
-            <div>
-              <span class="mono micro-label" id="heroStageIndex">FEATURED · 01 / 03</span>
-              <h2 id="heroStageTitle">The Winter Refuge</h2>
-              <p id="heroStageMeta">Passive-solar refuge anchored in dry-stone craft and thermal mass at 3,660 m.</p>
-            </div>
-            <button type="button" class="stage-open-btn" id="heroStageOpenBtn">
-              Open Case Study <span aria-hidden="true">↗</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Switcher tabs under hero frame -->
-        <div class="hero-switcher" id="heroSwitcher" role="tablist" aria-label="Featured works">
-          <!-- Populated dynamically from data.js -->
-        </div>
-      </div>
-
-      <!-- Metrics Strip -->
-      <div class="metrics-strip reveal" id="metricsStrip">
-        <!-- Populated dynamically -->
-      </div>
     </section>
 
-    <!-- Selected Work Section -->
-    <section id="work" class="section container">
-      <div class="section-head reveal">
-        <div>
-          <p class="eyebrow mono"><span>01</span><span class="sep">/</span><span>Archive &amp; Monograph</span></p>
-          <h2>Selected Works</h2>
-        </div>
-        <p class="section-intro">
-          Six curated academic, civic, heritage, and computational investigations from 2024 to 2026. Select any entry to inspect drawings, materials, climate strategies, and gallery frames.
-        </p>
-      </div>
-
-      <div class="work-toolbar reveal">
-        <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="Filter projects by typology">
-          <!-- Populated dynamically -->
-        </div>
-
-        <div class="toolbar-right">
-          <span class="mono count-label" id="projectCount">Showing 6 of 6</span>
-
-          <select id="sortSelect" class="sort-select" aria-label="Sort projects">
-            <option value="index">Order: Curated</option>
-            <option value="year-desc">Year: Newest First</option>
-            <option value="year-asc">Year: Oldest First</option>
-            <option value="area-desc">Scale: Largest First</option>
-          </select>
-
-          <div class="view-toggle" role="group" aria-label="Switch layout view">
-            <button type="button" class="view-btn active" data-view="grid" aria-pressed="true" title="Grid monograph view">
-              <svg viewBox="0 0 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5">
-                <rect x="2" y="2" width="6" height="6" />
-                <rect x="10" y="2" width="6" height="6" />
-                <rect x="2" y="10" width="6" height="6" />
-                <rect x="10" y="10" width="6" height="6" />
-              </svg>
-              <span>Grid</span>
-            </button>
-            <button type="button" class="view-btn" data-view="index" aria-pressed="false" title="Architectural index table view">
-              <svg viewBox="0 0 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M2 4h14M2 9h14M2 14h14" />
-              </svg>
-              <span>Index</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Grid View -->
-      <div class="work-grid" id="workGrid">
-        <!-- Populated dynamically -->
-      </div>
-
-      <!-- Index Table View -->
-      <div class="work-index hidden" id="workIndex">
-        <div class="index-header mono">
-          <span>No.</span>
-          <span>Project</span>
-          <span>Location</span>
-          <span>Typology</span>
-          <span>Area</span>
-          <span>Year</span>
-          <span></span>
-        </div>
-        <div id="workIndexRows">
-          <!-- Populated dynamically -->
-        </div>
-        <div class="index-preview" id="indexPreview" aria-hidden="true">
-          <img id="indexPreviewImg" src="" alt="" />
-        </div>
-      </div>
-    </section>
-
-    <!-- Interactive Passive Climate Section Lab -->
-    <section id="climate-lab" class="section section-tinted">
+    <!-- Single Featured Project Section (Easily expandable by duplicating .project-feature-card inside .projects-list) -->
+    <section class="section section-surface">
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <p class="eyebrow mono"><span>02</span><span class="sep">/</span><span>Thesis Research Lab</span></p>
-            <h2>Seasonal Sun &amp; Thermal Response</h2>
+            <p class="eyebrow"><span>01</span><span class="sep">/</span><span>Selected Work</span></p>
+            <h2>Featured Project</h2>
           </div>
-          <p class="section-intro">
-            Drag the solstice slider to inspect how <em>The Winter Refuge</em> (Ngawal, 3,660 m) responds across the year — rotating solar angles, shading overhangs, Trombe wall heat charging, and cross-ventilation modes.
+          <p class="lead">
+            A single ongoing residential work currently documented in progress — structured as a living architectural sheet that will grow alongside upcoming academic and built studies.
           </p>
         </div>
 
-        <div class="climate-lab-card reveal">
-          <div class="climate-diagram-wrap">
-            <svg
-              id="solarDiagram"
-              viewBox="0 0 820 380"
-              role="img"
-              aria-label="Interactive architectural passive solar cross-section showing seasonal sunlight angle and thermal mass behavior"
-            >
-              <defs>
-                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop id="skyStopTop" offset="0%" stop-color="#c9d5df" />
-                  <stop id="skyStopBottom" offset="100%" stop-color="#f2e6d5" />
-                </linearGradient>
-                <linearGradient id="sunBeamGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#e59e4c" stop-opacity="0.45" />
-                  <stop offset="100%" stop-color="#e59e4c" stop-opacity="0.06" />
-                </linearGradient>
-                <linearGradient id="thermalGlow" x1="0" y1="0" x2="1" y2="0">
-                  <stop id="thermalStop" offset="0%" stop-color="#c96f3b" stop-opacity="0.65" />
-                  <stop offset="100%" stop-color="#c96f3b" stop-opacity="0" />
-                </linearGradient>
-                <pattern id="stoneHatch" width="12" height="8" patternUnits="userSpaceOnUse">
-                  <path d="M0 4h12M6 0v4M0 4v4" fill="none" stroke="rgba(31,29,26,0.18)" stroke-width="0.8" />
-                </pattern>
-              </defs>
-
-              <!-- Sky -->
-              <rect x="0" y="0" width="820" height="295" fill="url(#skyGrad)" />
-
-              <!-- Distant Himalayan peaks -->
-              <path
-                d="M0 245 L95 168 L175 215 L290 120 L395 205 L520 142 L645 210 L745 152 L820 198 L820 295 L0 295 Z"
-                fill="#8e99a3"
-                opacity="0.22"
+        <!-- Future projects: duplicate the <a class="project-feature-card"> block below inside .projects-list -->
+        <div class="projects-list">
+          <a class="project-feature-card reveal" href="residence-chitwan.html">
+            <div class="project-feature-media">
+              <!-- Replace or update main cover render at assets/images/chitwan-exterior-dusk.jpg -->
+              <img
+                src="assets/images/chitwan-exterior-dusk.jpg"
+                alt="Exterior dusk 3D render of the three-story contemporary Residence in Chitwan"
+                width="2000"
+                height="1493"
+                loading="lazy"
               />
-              <path
-                d="M290 120 L328 152 L305 155 L286 142 L262 157 L248 155 Z"
-                fill="#ffffff"
-                opacity="0.55"
-              />
+            </div>
 
-              <!-- Sun Arc Path -->
-              <path
-                d="M 105 265 A 300 220 0 0 1 670 110"
-                fill="none"
-                stroke="rgba(180,104,58,0.35)"
-                stroke-dasharray="4 6"
-                stroke-width="1.2"
-              />
-
-              <!-- Dynamic Sun Beam Polygon -->
-              <polygon id="sunBeamPoly" points="160,120 430,200 540,280 280,280" fill="url(#sunBeamGrad)" />
-
-              <!-- Sun Disc -->
-              <g id="sunDisc" transform="translate(180, 155)">
-                <circle r="24" fill="#f0b35e" opacity="0.25" />
-                <circle r="13" fill="#e59a3e" />
-              </g>
-
-              <!-- Terrain / terraced slope -->
-              <path
-                d="M0 290 L280 290 L295 280 L640 280 L655 245 L820 245 L820 380 L0 380 Z"
-                fill="#c7beb0"
-              />
-              <path d="M0 290 L280 290 L295 280 L640 280 L655 245 L820 245" fill="none" stroke="#5d554a" stroke-width="1.8" />
-
-              <!-- North Buffer (earth-sheltered stone wall) -->
-              <rect x="612" y="160" width="42" height="120" fill="#9c9385" stroke="#474139" stroke-width="1.4" />
-              <rect x="612" y="160" width="42" height="120" fill="url(#stoneHatch)" />
-
-              <!-- Main Interior Floor (Dark Brushed Slate Thermal Mass) -->
-              <rect x="330" y="268" width="282" height="12" fill="#4a4845" />
-
-              <!-- Interior Space -->
-              <rect x="330" y="168" width="282" height="100" fill="#f5efe6" opacity="0.92" />
-
-              <!-- Thermal Glow Strip (active in winter) -->
-              <rect id="thermalGlowRect" x="338" y="170" width="90" height="98" fill="url(#thermalGlow)" opacity="0.7" />
-              <rect id="floorGlowRect" x="338" y="255" width="190" height="13" fill="#d97d43" opacity="0.35" />
-
-              <!-- Rammed Earth Interior Partition / Trombe Core -->
-              <rect x="366" y="182" width="16" height="86" fill="#a8876b" stroke="#5d4633" stroke-width="1" />
-
-              <!-- South Trombe / Triple Glazing Wall -->
-              <line x1="330" y1="168" x2="330" y2="268" stroke="#6d8f9e" stroke-width="4" />
-              <line x1="336" y1="176" x2="336" y2="260" stroke="#9ec0cf" stroke-width="1.5" stroke-dasharray="3 3" />
-
-              <!-- Warm Hearth Fire Icon inside -->
-              <g id="hearthGlow" transform="translate(505, 250)">
-                <ellipse cx="0" cy="14" rx="22" ry="6" fill="#d47238" opacity="0.28" />
-                <path d="M-8 16 Q-2 2 0 -4 Q4 4 8 16 Z" fill="#d96e30" opacity="0.9" />
-              </g>
-
-              <!-- Roof Slab + Deep Overhang -->
-              <path
-                d="M275 162 L660 148 L660 162 L275 170 Z"
-                fill="#59534b"
-                stroke="#2e2a24"
-                stroke-width="1.4"
-              />
-              <!-- Snow layer (winter visible) -->
-              <path
-                id="snowCap"
-                d="M278 161 Q340 151 420 155 Q520 145 658 147 L658 152 L278 162 Z"
-                fill="#ffffff"
-                opacity="0.9"
-              />
-
-              <!-- Passive Airflow Arrows (summer visible) -->
-              <g id="ventArrows" opacity="0.15" stroke="#3c7d8a" stroke-width="2" fill="none" stroke-linecap="round">
-                <path d="M260 228 Q320 224 385 212" stroke-dasharray="5 4" />
-                <path d="M445 208 Q520 198 595 178" stroke-dasharray="5 4" />
-                <path d="M585 174 L598 176 L592 188" />
-              </g>
-
-              <!-- Dimension & Technical Annotations -->
-              <g class="diagram-labels" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#3a352f">
-                <text x="275" y="136">DEEP EAVE (1.4 m)</text>
-                <text x="330" y="302">S · TROMBE</text>
-                <text x="330" y="315">GLAZING</text>
-                <text x="458" y="302">SLATE THERMAL</text>
-                <text x="458" y="315">MASS FLOOR</text>
-                <text x="612" y="302">N · 600mm</text>
-                <text x="612" y="315">STONE BUFFER</text>
-                <text id="angleTag" x="125" y="218" font-weight="500" fill="#a8562b">SOLAR ALT · 38°</text>
-              </g>
-
-              <!-- Compass Bar -->
-              <g font-family="IBM Plex Mono, monospace" font-size="10" fill="#6f6659">
-                <text x="26" y="355">SOUTH ←</text>
-                <text x="730" y="355">→ NORTH</text>
-                <text x="348" y="355">SECTION A–A · 1:50 CONCEPT</text>
-              </g>
-            </svg>
-          </div>
-
-          <div class="climate-controls">
-            <div class="slider-header">
+            <div class="project-feature-body">
               <div>
-                <span class="mono micro-label">SEASONAL SIMULATION · DEC 21 → JUN 21</span>
-                <h3 id="seasonTitle">Winter Solstice · Heating Mode</h3>
-              </div>
-              <div class="season-presets">
-                <button type="button" class="preset-btn active" data-season="0">Winter</button>
-                <button type="button" class="preset-btn" data-season="50">Equinox</button>
-                <button type="button" class="preset-btn" data-season="100">Summer</button>
-              </div>
-            </div>
-
-            <div class="slider-track-wrap">
-              <input
-                type="range"
-                id="seasonSlider"
-                min="0"
-                max="100"
-                value="0"
-                step="1"
-                aria-label="Seasonal solar angle slider from Winter Solstice to Summer Solstice"
-              />
-              <div class="slider-scale mono">
-                <span>DEC 21 · 38°</span>
-                <span>MAR / SEP · 61°</span>
-                <span>JUN 21 · 85°</span>
-              </div>
-            </div>
-
-            <div class="climate-metrics-grid">
-              <div class="c-metric">
-                <span class="mono micro-label">Outdoor Ambient</span>
-                <strong id="cmOutdoor">-12°C</strong>
-              </div>
-              <div class="c-metric">
-                <span class="mono micro-label">Interior Target</span>
-                <strong id="cmIndoor">+18°C</strong>
-              </div>
-              <div class="c-metric">
-                <span class="mono micro-label">Solar Altitude</span>
-                <strong id="cmAngle">38°</strong>
-              </div>
-              <div class="c-metric">
-                <span class="mono micro-label">Envelope Mode</span>
-                <strong id="cmMode">Thermal Charge</strong>
-              </div>
-            </div>
-
-            <p class="climate-note" id="seasonSummary">
-              Low 38° winter sunlight bypasses the 1.4 m overhang, saturating the vented Trombe wall and dark slate floor slab. Absorbed solar radiation reradiates steadily across sub-zero nights.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Design Process Section -->
-    <section id="process" class="section container">
-      <div class="section-head reveal">
-        <div>
-          <p class="eyebrow mono"><span>03</span><span class="sep">/</span><span>Methodology</span></p>
-          <h2>How Projects Evolve</h2>
-        </div>
-        <p class="section-intro">
-          From initial contour sketches and local material surveys to parametric daylight iteration and honest atmospheric visualization.
-        </p>
-      </div>
-
-      <div class="process-layout reveal">
-        <div class="process-tabs" id="processTabs" role="tablist" aria-label="Design workflow stages">
-          <!-- Populated dynamically -->
-        </div>
-
-        <article class="process-detail" id="processDetail" role="tabpanel">
-          <!-- Populated dynamically -->
-        </article>
-      </div>
-    </section>
-
-    <!-- Capabilities, Tools & Timeline -->
-    <section id="capabilities" class="section section-tinted">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <p class="eyebrow mono"><span>04</span><span class="sep">/</span><span>Practice &amp; Toolkit</span></p>
-            <h2>Capabilities &amp; Journey</h2>
-          </div>
-          <p class="section-intro">
-            Working fluidly across computational modeling, measured heritage drafting, real-time visualization, and editorial graphic production.
-          </p>
-        </div>
-
-        <div class="cap-grid reveal">
-          <!-- Interactive Skill Matrix -->
-          <div class="cap-panel">
-            <div class="skill-tab-bar" id="skillTabBar" role="tablist" aria-label="Skill categories">
-              <!-- Populated dynamically -->
-            </div>
-            <div class="skill-bars" id="skillBars">
-              <!-- Populated dynamically -->
-            </div>
-          </div>
-
-          <!-- Experience Timeline -->
-          <div class="cap-panel">
-            <span class="mono micro-label">EXPERIENCE &amp; EDUCATION</span>
-            <div class="timeline-list" id="timelineList">
-              <!-- Populated dynamically -->
-            </div>
-          </div>
-        </div>
-
-        <!-- Recognition Strip -->
-        <div class="recognition-block reveal">
-          <span class="mono micro-label">SELECTED EXHIBITIONS &amp; HONORS</span>
-          <div class="recognition-list" id="recognitionList">
-            <!-- Populated dynamically -->
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="section container">
-      <div class="about-grid reveal">
-        <div class="about-portrait-wrap">
-          <img
-            src="Images/studio-portrait.jpg"
-            alt="Subhash Raut inside a sunlit minimalist architectural studio with basswood models"
-          />
-          <div class="portrait-caption mono">
-            <span>Subhash Raut</span>
-            <span>Pulchowk Campus · B.Arch</span>
-          </div>
-        </div>
-
-        <div class="about-body">
-          <p class="eyebrow mono"><span>05</span><span class="sep">/</span><span>Studio Ethos</span></p>
-          <h2>Quiet architecture built to age gracefully with land and light.</h2>
-          <p>
-            I am a final-year B.Arch student at <strong>Pulchowk Campus, IOE</strong>, Kathmandu, working across Rhino, Grasshopper, AutoCAD, Revit, D5 Render, and Adobe Creative Suite. My work sits at the intersection of <em>minimalist earth-toned interiors</em>, <em>living urban heritage</em>, and <em>vernacular-modern mountain architecture</em>.
-          </p>
-          <p>
-            I believe strong architecture listens before it speaks: to stone quarries, morning frost, monsoon runoff, timber joinery, and the way afternoon light settles across plaster. Every design is tested both digitally and through tactile physical models.
-          </p>
-
-          <blockquote class="ethos-quote">
-            “Warmth is rarely added as decoration — it comes from proportion, honest material, and how carefully a room welcomes the sun.”
-          </blockquote>
-
-          <div class="material-palette-strip">
-            <span class="mono micro-label">SIGNATURE MATERIAL PALETTE</span>
-            <div class="swatch-row">
-              <div class="swatch-item" title="Warm Bone Lime Plaster">
-                <span style="background:#dfd7ca"></span>
-                <small>Lime Plaster</small>
-              </div>
-              <div class="swatch-item" title="Manang Dry-Laid Limestone">
-                <span style="background:#b8ae9f"></span>
-                <small>Limestone</small>
-              </div>
-              <div class="swatch-item" title="Weathered Himalayan Pine">
-                <span style="background:#8a684b"></span>
-                <small>Pine Timber</small>
-              </div>
-              <div class="swatch-item" title="Dachi Appa Kiln Brick">
-                <span style="background:#9f4f3b"></span>
-                <small>Dachi Brick</small>
-              </div>
-              <div class="swatch-item" title="Brushed Dark Slate">
-                <span style="background:#4a4845"></span>
-                <small>Dark Slate</small>
-              </div>
-            </div>
-          </div>
-
-          <div class="about-links">
-            <button type="button" class="btn btn-primary" id="aboutCopyEmail">Copy Email Address</button>
-            <a href="https://instagram.com/studio.subhash" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Instagram ↗</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="section section-tinted">
-      <div class="container">
-        <div class="contact-grid reveal">
-          <div class="contact-info">
-            <p class="eyebrow mono"><span>06</span><span class="sep">/</span><span>Inquiries</span></p>
-            <h2>Let’s discuss a space, study, or collaboration.</h2>
-            <p class="section-intro">
-              Open for architectural internships, residential interior commissions, heritage documentation partnerships, and visualization collaborations starting 2026–2027.
-            </p>
-
-            <div class="contact-cards">
-              <div class="contact-detail">
-                <span class="mono micro-label">EMAIL</span>
-                <div class="copy-row">
-                  <a href="mailto:studio@subhashraut.com.np" id="emailLink">studio@subhashraut.com.np</a>
-                  <button type="button" class="mini-copy-btn" id="copyEmailBtn">Copy</button>
-                </div>
-              </div>
-              <div class="contact-detail">
-                <span class="mono micro-label">STUDIO BASE</span>
-                <p>Lalitpur / Kathmandu, Nepal · UTC +5:45</p>
-              </div>
-              <div class="contact-detail">
-                <span class="mono micro-label">SOCIAL</span>
+                <span class="status-pill">In Progress / Ongoing</span>
+                <h3>Residence in Chitwan</h3>
                 <p>
-                  <a href="https://instagram.com/studio.subhash" target="_blank" rel="noopener noreferrer">Instagram (@studio.subhash) ↗</a>
+                  A contemporary three-level residence in Chitwan District balancing shaded overhangs, layered limestone and timber warmth, and bright double-height interior volumes adapted to the subtropical plains.
                 </p>
               </div>
+
+              <div>
+                <div class="spec-mini-grid">
+                  <div>
+                    <span>Location</span>
+                    <strong>Chitwan District, Nepal</strong>
+                  </div>
+                  <div>
+                    <span>Typology</span>
+                    <strong>Private Residential</strong>
+                  </div>
+                  <div>
+                    <span>Phase</span>
+                    <strong>Design &amp; 3D Visualization</strong>
+                  </div>
+                  <div>
+                    <span>Documentation</span>
+                    <strong>11 Progress Renders</strong>
+                  </div>
+                </div>
+                <span class="text-link" style="margin-top: 1rem;">
+                  Open Project Sheet <span aria-hidden="true">→</span>
+                </span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compact Software Stack Preview -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow"><span>02</span><span class="sep">/</span><span>Digital &amp; Analytical Toolkit</span></p>
+            <h2>Core Software Stack</h2>
+          </div>
+          <div>
+            <p class="lead">
+              Integrated drafting, spatial modeling, real-time visualization, graphic layout, and environmental GIS workflows.
+            </p>
+            <a class="text-link" href="software.html" style="margin-top: 0.5rem;">
+              Explore Full Interactive Stack (14 Tools) <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="preview-stack-grid reveal">
+          <div class="preview-tool">
+            <img src="assets/logos/autocad.svg" alt="AutoCAD logo" width="36" height="36" loading="lazy" />
+            <div>
+              <strong>AutoCAD</strong>
+              <span>2D Drafting</span>
             </div>
           </div>
-
-          <form class="contact-form" id="contactForm" novalidate>
-            <div class="form-field">
-              <span class="mono micro-label">INQUIRY TOPIC</span>
-              <div class="topic-pills" id="topicPills">
-                <button type="button" class="topic-pill active" data-topic="Architecture">Architecture</button>
-                <button type="button" class="topic-pill" data-topic="Interior Design">Interior</button>
-                <button type="button" class="topic-pill" data-topic="Visualization">Visualization</button>
-                <button type="button" class="topic-pill" data-topic="Collaboration">Collaboration</button>
-                <button type="button" class="topic-pill" data-topic="General">General</button>
-              </div>
+          <div class="preview-tool">
+            <img src="assets/logos/rhino.svg" alt="Rhinoceros 3D logo" width="36" height="36" loading="lazy" />
+            <div>
+              <strong>Rhino 3D</strong>
+              <span>3D Massing</span>
             </div>
-
-            <div class="form-row">
-              <div class="form-field">
-                <label for="senderName">Your Name *</label>
-                <input type="text" id="senderName" name="name" placeholder="e.g. Aarav Shrestha" required />
-                <span class="field-error" id="errName"></span>
-              </div>
-              <div class="form-field">
-                <label for="senderEmail">Email Address *</label>
-                <input type="email" id="senderEmail" name="email" placeholder="you@studio.com" required />
-                <span class="field-error" id="errEmail"></span>
-              </div>
+          </div>
+          <div class="preview-tool">
+            <img src="assets/logos/d5-render.svg" alt="D5 Render logo" width="36" height="36" loading="lazy" />
+            <div>
+              <strong>D5 Render</strong>
+              <span>Visualization</span>
             </div>
-
-            <div class="form-field">
-              <label for="senderMessage">Project Brief or Message *</label>
-              <textarea
-                id="senderMessage"
-                name="message"
-                rows="4"
-                placeholder="Share a quick note about your site, timeline, or collaboration idea..."
-                required
-              ></textarea>
-              <span class="field-error" id="errMessage"></span>
+          </div>
+          <div class="preview-tool">
+            <img src="assets/logos/grasshopper.svg" alt="Grasshopper logo" width="36" height="36" loading="lazy" />
+            <div>
+              <strong>Grasshopper</strong>
+              <span>Learning · Parametric</span>
             </div>
-
-            <div class="form-footer">
-              <button type="submit" class="btn btn-primary">Prepare Inquiry Draft <span aria-hidden="true">→</span></button>
-              <p class="form-disclaimer">Client-side preview: opens a ready-to-send email draft via your mail app.</p>
+          </div>
+          <div class="preview-tool">
+            <img src="assets/logos/ladybug.svg" alt="Ladybug Tools logo" width="36" height="36" loading="lazy" />
+            <div>
+              <strong>Ladybug Tools</strong>
+              <span>Climate Analysis</span>
             </div>
-
-            <div class="form-success hidden" id="formSuccess" role="status">
-              <strong>Inquiry ready!</strong> Your draft message has been prepared. You can also launch it directly in your mail app:
-              <div class="success-actions">
-                <a id="mailtoLaunch" href="#" class="btn btn-ghost btn-sm">Open in Mail App ↗</a>
-                <button type="button" id="resetFormBtn" class="btn btn-ghost btn-sm">Write Another</button>
-              </div>
+          </div>
+          <div class="preview-tool">
+            <img src="assets/logos/photoshop.svg" alt="Adobe Photoshop logo" width="36" height="36" loading="lazy" />
+            <div>
+              <strong>Photoshop</strong>
+              <span>Post-Production</span>
             </div>
-          </form>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-left">
-        <span class="brand">studio.subhash</span>
-        <p>© <span id="yearNow">2026</span> Subhash Raut · Architecture Portfolio · Kathmandu, Nepal.</p>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span>studio.subhash</span>
+          </a>
+          <p>
+            Subhash Kumar Raut — Final-year B.Arch student, Institute of Engineering, Pulchowk Campus, Tribhuvan University, Nepal.
+          </p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="index.html">Home</a>
+          <a href="residence-chitwan.html">Residence in Chitwan</a>
+          <a href="about.html">About</a>
+          <a href="software.html">Software</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="footer-contact">
+          <span class="micro-label">Direct Phone</span>
+          <div class="footer-phone-row">
+            <a class="footer-phone-link" href="tel:+9779761979356">+977 9761979356</a>
+            <button type="button" class="mini-copy-btn" data-copy-phone>Copy Number</button>
+          </div>
+        </div>
       </div>
-      <div class="footer-right mono">
-        <a href="#work">Archive</a>
-        <a href="#climate-lab">Climate Lab</a>
-        <a href="#about">Ethos</a>
-        <button type="button" class="back-top" id="backToTopBtn" aria-label="Back to top">↑ Top</button>
+
+      <div class="footer-bottom">
+        <span>© 2026 Subhash Kumar Raut (studio.subhash)</span>
+        <span>https://rautsubhash.com.np</span>
       </div>
     </div>
   </footer>
 
-  <!-- Full Case-Study Monograph Modal -->
-  <div class="modal-backdrop hidden" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-shell">
-      <div class="modal-topbar">
-        <div class="modal-crumb mono">
-          <span id="modalIndex">01</span>
-          <span class="sep">/</span>
-          <span id="modalCategory">Thesis</span>
-          <span class="sep">·</span>
-          <span id="modalYear">2026</span>
-        </div>
-        <div class="modal-nav-actions">
-          <button type="button" class="icon-btn" id="modalPrevProj" title="Previous project (←)" aria-label="Previous project">←</button>
-          <button type="button" class="icon-btn" id="modalNextProj" title="Next project (→)" aria-label="Next project">→</button>
-          <button type="button" class="icon-btn" id="modalCloseBtn" title="Close (Esc)" aria-label="Close case study">✕</button>
-        </div>
-      </div>
-
-      <div class="modal-scroll" id="modalScroll">
-        <div class="modal-hero-header">
-          <h2 id="modalTitle">Project Title</h2>
-          <p id="modalSubtitle"></p>
-        </div>
-
-        <div class="modal-gallery">
-          <div class="gallery-main-wrap">
-            <img id="modalMainImg" src="" alt="" />
-            <button type="button" class="gallery-arrow prev hidden" id="galleryPrev" aria-label="Previous image">‹</button>
-            <button type="button" class="gallery-arrow next hidden" id="galleryNext" aria-label="Next image">›</button>
-          </div>
-          <p class="gallery-caption mono" id="modalImgCaption"></p>
-          <div class="gallery-thumbs" id="modalThumbs"></div>
-        </div>
-
-        <div class="modal-body-grid">
-          <div class="modal-narrative">
-            <div class="modal-tabs" role="tablist" aria-label="Case study sections">
-              <button type="button" class="m-tab active" data-mtab="overview">Overview</button>
-              <button type="button" class="m-tab" data-mtab="climate">Climate Strategy</button>
-              <button type="button" class="m-tab" data-mtab="materials">Materials</button>
-              <button type="button" class="m-tab" data-mtab="deliverables">Deliverables</button>
-            </div>
-            <div class="modal-tab-content" id="modalTabContent"></div>
-          </div>
-
-          <aside class="modal-specs">
-            <span class="mono micro-label">PROJECT SPECIFICATIONS</span>
-            <dl id="modalSpecsList"></dl>
-
-            <div class="modal-software">
-              <span class="mono micro-label">SOFTWARE &amp; CRAFT</span>
-              <div class="chip-wrap" id="modalSoftwareChips"></div>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Printable CV Summary Modal -->
-  <div class="modal-backdrop hidden" id="cvModal" role="dialog" aria-modal="true" aria-labelledby="cvTitle">
-    <div class="modal-shell modal-shell-compact">
-      <div class="modal-topbar">
-        <span class="mono">CURRICULUM VITAE · 2026</span>
-        <div class="modal-nav-actions">
-          <button type="button" class="btn btn-primary btn-sm" id="printCvBtn">Print / Save PDF</button>
-          <button type="button" class="icon-btn" id="cvCloseBtn" aria-label="Close CV modal">✕</button>
-        </div>
-      </div>
-      <div class="modal-scroll cv-sheet">
-        <div class="cv-head">
-          <div>
-            <h2 id="cvTitle">Subhash Raut</h2>
-            <p>Final-Year B.Arch Candidate · Pulchowk Campus, IOE</p>
-          </div>
-          <div class="mono cv-meta">
-            <div>Kathmandu, Nepal</div>
-            <div>rautsubhash.com.np</div>
-            <div>@studio.subhash</div>
-          </div>
-        </div>
-        <div class="cv-section">
-          <h3>Education</h3>
-          <p><strong>Bachelor of Architecture (B.Arch)</strong> — Pulchowk Campus, Institute of Engineering, Tribhuvan University (Final Year, 2026)</p>
-          <p class="muted">Thesis: <em>The Winter Refuge</em> — High-altitude passive-solar architecture in Ngawal, Upper Manang (3,660 m).</p>
-        </div>
-        <div class="cv-section">
-          <h3>Core Competencies</h3>
-          <p>Climate-Responsive Design · Vernacular-Modern Mountain Architecture · Adaptive Heritage Reuse · Earth-Toned Residential Interiors · Parametric Modeling &amp; Daylight Analysis</p>
-        </div>
-        <div class="cv-section">
-          <h3>Software &amp; Craft</h3>
-          <p>Rhino 3D · Grasshopper · Ladybug / Kangaroo · AutoCAD · Revit · D5 Render · Adobe Photoshop, InDesign &amp; Illustrator · Basswood &amp; Plaster Scale Modeling</p>
-        </div>
-        <div class="cv-section">
-          <h3>Selected Works</h3>
-          <ul class="cv-work-list" id="cvWorkList"></ul>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast feedback -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script src="data.js"></script>
-  <script src="script.js"></script>
+  <script src="assets/js/main.js"></script>
 </body>
 </html>
