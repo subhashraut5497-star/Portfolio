@@ -119,6 +119,31 @@
     else if (e.key === "ArrowRight") renderSlide(activeIndex + 1);
   });
 
+  /* Drawing sheet category filtering (Plans / Section & Elevations / Structural) */
+  const drawFilters = Array.from(document.querySelectorAll("[data-draw-filter]"));
+  const drawCards = Array.from(document.querySelectorAll("[data-draw-cat]"));
+  const drawCount = document.getElementById("drawingCount");
+
+  drawFilters.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.drawFilter;
+      drawFilters.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+      let visible = 0;
+      drawCards.forEach((card) => {
+        const match = target === "all" || card.dataset.drawCat === target;
+        card.hidden = !match;
+        if (match) visible += 1;
+      });
+      if (drawCount) {
+        drawCount.textContent = `Showing ${visible} of ${drawCards.length} sheets`;
+      }
+    });
+  });
+
   /* Mobile swipe navigation (OnePlus 9RT friendly) */
   lightbox.addEventListener(
     "touchstart",
