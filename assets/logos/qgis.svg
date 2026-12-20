@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="QGIS logo">
+  <rect x="4" y="4" width="56" height="56" rx="10" fill="#EFF3EB" stroke="#CFD8C7" stroke-width="1.5"/>
+  <circle cx="30" cy="30" r="14" fill="none" stroke="#589632" stroke-width="6.5"/>
+  <path d="M31 31l16 16" stroke="#93B023" stroke-width="6" stroke-linecap="round"/>
+  <polygon points="33,33 42,36 36,42" fill="#EE7913"/>
+</svg>

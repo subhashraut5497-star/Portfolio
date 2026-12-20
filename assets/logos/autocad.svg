@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AutoCAD logo">
+  <rect x="4" y="4" width="56" height="56" rx="10" fill="#B51E2E"/>
+  <path d="M31.8 14 17 50h8.2l2.9-7.6h10.7l3 7.6H50L35.2 14h-3.4Zm-1.2 21.4 3-8.4 3 8.4h-6Z" fill="#FFF"/>
+  <path d="M27.6 14h7.6L25.2 50H17l10.6-36Z" fill="#E33245" opacity=".45"/>
+</svg>

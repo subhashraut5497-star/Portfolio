@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Autodesk Revit logo">
+  <rect x="4" y="4" width="56" height="56" rx="10" fill="#1D5D9B"/>
+  <path d="M19 15h15.5c7.2 0 11.8 4 11.8 10.2 0 4.8-2.6 8.2-7 9.6L46.5 49h-8.3l-6.4-13H26v13h-7V15Zm7 6.3v8.8h8c3.2 0 5.1-1.7 5.1-4.4s-1.9-4.4-5.1-4.4h-8Z" fill="#FFF"/>
+  <path d="M19 15h8v34h-8V15Z" fill="#63B3F2" opacity=".4"/>
+</svg>

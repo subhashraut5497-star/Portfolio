@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Grasshopper logo">
+  <rect x="4" y="4" width="56" height="56" rx="10" fill="#2B5B34"/>
+  <g fill="none" stroke="#A7E879" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 37c6-8 16-11 28-8 3 .8 6 2.5 7 5-4 3-10 4-17 4-7 0-13 2-18 5"/>
+    <path d="M27 31 19 19l-5 15"/>
+    <path d="M35 30 31 45"/>
+    <path d="M44 29c4-6 8-9 11-10"/>
+    <circle cx="47.5" cy="31.5" r="1.4" fill="#A7E879"/>
+  </g>
+</svg>

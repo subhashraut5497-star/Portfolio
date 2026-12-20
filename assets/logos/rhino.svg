@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Rhinoceros 3D logo">
+  <rect x="4" y="4" width="56" height="56" rx="10" fill="#232220"/>
+  <g fill="none" stroke="#F4F1EA" stroke-width="2" stroke-linejoin="round">
+    <polygon points="15,43 13,27 25,18 39,21 47,30 43,43"/>
+    <polygon points="47,30 55,21 53,33 49,39 43,43"/>
+    <polyline points="25,18 29,31 47,30"/>
+    <polyline points="13,27 29,31 25,43"/>
+    <line x1="39" y1="21" x2="29" y2="31"/>
+  </g>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ZWCAD logo">
+  <rect x="4" y="4" width="56" height="56" rx="10" fill="#1F5CA9"/>
+  <path d="M16 18h30l-4.5 7.5H27.2L44 46H14l4.8-7.5h14.4L16 18Z" fill="#FFF"/>
+  <path d="M39 18h9L31.2 46H22l17-28Z" fill="#63B4FF" opacity=".55"/>
+</svg>

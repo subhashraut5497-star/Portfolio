@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ladybug Tools logo">
+  <rect x="4" y="4" width="56" height="56" rx="10" fill="#F4EDE3" stroke="#D8CEC0" stroke-width="1.5"/>
+  <circle cx="32" cy="35" r="14" fill="#C94435"/>
+  <path d="M23 24c1.8-4.5 5-7 9-7s7.2 2.5 9 7H23Z" fill="#24221E"/>
+  <line x1="32" y1="24" x2="32" y2="49" stroke="#24221E" stroke-width="2.2"/>
+  <circle cx="26" cy="32" r="2.2" fill="#24221E"/>
+  <circle cx="38" cy="32" r="2.2" fill="#24221E"/>
+  <circle cx="26.5" cy="40" r="2" fill="#24221E"/>
+  <circle cx="37.5" cy="40" r="2" fill="#24221E"/>
+  <path d="M27 17l-4-5M37 17l4-5" stroke="#24221E" stroke-width="2" stroke-linecap="round"/>
+</svg>
