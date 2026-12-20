@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Software &amp; Tools — Subhash Kumar Raut | studio.subhash</title>
+  <title>Software &amp; Tools — Subhash k. Raut | Architect, Nepal</title>
   <meta
     name="description"
-    content="Architectural software stack used by Subhash Kumar Raut: AutoCAD, ZWCAD, Rhino 3D, D5 Render, Photoshop, Illustrator, Figma, Ladybug Tools, Elements, QGIS, ArcGIS, and BIM/parametric tools in learning."
+    content="Architectural software stack used by Subhash k. Raut: AutoCAD, ZWCAD, Rhino 3D, D5 Render, Photoshop, Illustrator, Figma, Ladybug Tools, Elements, QGIS, ArcGIS, Grasshopper, Revit, and Archicad."
   />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Architectural Software &amp; Tools | studio.subhash" />
+  <meta property="og:title" content="Architectural Software &amp; Tools | Subhash k. Raut" />
   <meta
     property="og:description"
     content="Interactive breakdown of drafting, 3D modeling, BIM, rendering, graphics, and climate/GIS software tools."
@@ -18,13 +18,6 @@
   <meta property="og:image" content="https://rautsubhash.com.np/assets/images/chitwan-exterior-dusk.jpg" />
   <link rel="canonical" href="https://rautsubhash.com.np/software.html" />
   <link rel="icon" type="image/svg+xml" href="assets/logos/spider-mark.svg" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
-    rel="stylesheet"
-  />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
@@ -45,29 +38,35 @@
             <path d="M35 32 L43.5 40 L42.5 57 L40 41.5 L33.5 34.5 Z"/>
           </g>
         </svg>
-        <span>studio.subhash</span>
-        <span class="brand-sub">B.Arch · Pulchowk</span>
+        <span>Subhash k. Raut</span>
+        <span class="brand-sub">Architect · Nepal</span>
       </a>
 
-      <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
-        <a class="nav-link" href="index.html">Home</a>
-        <a class="nav-link" href="residence-chitwan.html">Work</a>
-        <a class="nav-link" href="about.html">About</a>
-        <a class="nav-link active" href="software.html" aria-current="page">Software</a>
-        <a class="nav-link" href="contact.html">Contact</a>
-      </nav>
+      <div class="header-right">
+        <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
+          <a class="nav-link" href="index.html">Home</a>
+          <a class="nav-link" href="residence-chitwan.html">Work</a>
+          <a class="nav-link" href="about.html">About</a>
+          <a class="nav-link active" href="software.html" aria-current="page">Software</a>
+          <a class="nav-link" href="contact.html">Contact</a>
+        </nav>
 
-      <button
-        type="button"
-        class="menu-btn"
-        id="menuBtn"
-        aria-label="Toggle navigation menu"
-        aria-expanded="false"
-        aria-controls="siteNav"
-      >
-        <span></span>
-        <span></span>
-      </button>
+        <button type="button" class="bp-toggle-btn" id="blueprintToggle" title="Switch blueprint sheet appearance">
+          Cyanotype
+        </button>
+
+        <button
+          type="button"
+          class="menu-btn"
+          id="menuBtn"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="siteNav"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
   </header>
   <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
@@ -78,7 +77,7 @@
       <span class="sheet-code">TOOLKIT · 14 APPLICATIONS ACROSS 5 DISCIPLINES</span>
     </div>
 
-    <section class="section" style="border-top: 0; padding-top: 1.75rem;">
+    <section class="section" style="border-top: 0; padding-top: 1.25rem;">
       <div class="container">
         <div class="section-head reveal">
           <div>
@@ -86,7 +85,7 @@
             <h1>Drafting, Modeling, Visualization &amp; Analysis</h1>
           </div>
           <p class="lead">
-            Hover or tap any application card to read how it supports my daily architectural workflow. BIM and parametric tools I am currently expanding are visually marked apart from core tools.
+            Hover or tap any card to view how the tool is used in my architectural workflow. BIM and parametric applications currently being expanded are marked apart from core tools.
           </p>
         </div>
 
@@ -117,7 +116,7 @@
             <button type="button" class="software-card" aria-expanded="false">
               <div class="sw-head">
                 <div class="sw-identity">
-                  <img class="sw-logo" src="assets/logos/autocad.svg" alt="AutoCAD logo" width="44" height="44" />
+                  <img class="sw-logo" src="assets/logos/autocad.svg" alt="AutoCAD logo" width="42" height="42" />
                   <h3>AutoCAD</h3>
                 </div>
                 <span class="sw-badge sw-badge-core">Core</span>
@@ -128,7 +127,7 @@
               </div>
               <div class="sw-note-panel">
                 <div class="sw-note-inner">
-                  <p>Primary drafting environment for architectural floor plans, measured elevations, wall sections, and construction detailing.</p>
+                  <p>Primary drafting software for architectural floor plans, elevations, sections, schedules, and construction working drawings.</p>
                 </div>
               </div>
             </button>
@@ -136,18 +135,18 @@
             <button type="button" class="software-card" aria-expanded="false">
               <div class="sw-head">
                 <div class="sw-identity">
-                  <img class="sw-logo" src="assets/logos/zwcad.svg" alt="ZWCAD logo" width="44" height="44" />
+                  <img class="sw-logo" src="assets/logos/zwcad.svg" alt="ZWCAD logo" width="42" height="42" />
                   <h3>ZWCAD</h3>
                 </div>
                 <span class="sw-badge sw-badge-core">Core</span>
               </div>
               <div class="sw-hint">
-                <span>Lightweight DWG Drafting</span>
+                <span>Fast DWG Drafting</span>
                 <span>Tap / Hover</span>
               </div>
               <div class="sw-note-panel">
                 <div class="sw-note-inner">
-                  <p>Fast DWG-compatible drafting and working drawing coordination across large CAD sheets and consultant markups.</p>
+                  <p>DWG-compatible drafting and quick sheet coordination across residential plans and structural revisions.</p>
                 </div>
               </div>
             </button>
@@ -155,7 +154,7 @@
             <button type="button" class="software-card" aria-expanded="false">
               <div class="sw-head">
                 <div class="sw-identity">
-                  <img class="sw-logo" src="assets/logos/rhino.svg" alt="Rhinoceros 3D logo" width="44" height="44" />
+                  <img class="sw-logo" src="assets/logos/rhino.svg" alt="Rhinoceros 3D logo" width="42" height="42" />
                   <h3>Rhinoceros 3D (Rhino)</h3>
                 </div>
                 <span class="sw-badge sw-badge-core">Core</span>
@@ -166,7 +165,7 @@
               </div>
               <div class="sw-note-panel">
                 <div class="sw-note-inner">
-                  <p>Core spatial modeling software used for building massing, custom timber joinery, interior casework, and clean export to visualization.</p>
+                  <p>3D architectural massing, facade articulation, interior casework modeling, and preparation for real-time rendering.</p>
                 </div>
               </div>
             </button>
@@ -183,18 +182,18 @@
             <button type="button" class="software-card is-learning" aria-expanded="false">
               <div class="sw-head">
                 <div class="sw-identity">
-                  <img class="sw-logo" src="assets/logos/grasshopper.svg" alt="Grasshopper logo" width="44" height="44" />
+                  <img class="sw-logo" src="assets/logos/grasshopper.svg" alt="Grasshopper logo" width="42" height="42" />
                   <h3>Grasshopper</h3>
                 </div>
                 <span class="sw-badge sw-badge-learning">Learning</span>
               </div>
               <div class="sw-hint">
-                <span>Algorithmic &amp; Shading Studies</span>
+                <span>Parametric &amp; Shading Rules</span>
                 <span>Tap / Hover</span>
               </div>
               <div class="sw-note-panel">
                 <div class="sw-note-inner">
-                  <p>Expanding parametric fluency for responsive facade louvers, iterative geometry rules, and connecting Rhino models with Ladybug climate studies.</p>
+                  <p>Expanding parametric modeling fluency for facade louvers, iterative geometry rules, and linking Rhino with environmental analysis.</p>
                 </div>
               </div>
             </button>
@@ -202,7 +201,7 @@
             <button type="button" class="software-card is-learning" aria-expanded="false">
               <div class="sw-head">
                 <div class="sw-identity">
-                  <img class="sw-logo" src="assets/logos/revit.svg" alt="Autodesk Revit logo" width="44" height="44" />
+                  <img class="sw-logo" src="assets/logos/revit.svg" alt="Autodesk Revit logo" width="42" height="42" />
                   <h3>Revit</h3>
                 </div>
                 <span class="sw-badge sw-badge-learning">Learning</span>
@@ -213,7 +212,7 @@
               </div>
               <div class="sw-note-panel">
                 <div class="sw-note-inner">
-                  <p>Actively developing BIM coordination skills: coordinated wall assemblies, door/window schedules, and multi-disciplinary documentation.</p>
+                  <p>Actively developing BIM workflows including wall assemblies, coordinated drawing sheets, and automated door/window schedules.</p>
                 </div>
               </div>
             </button>
@@ -221,7 +220,7 @@
             <button type="button" class="software-card is-learning" aria-expanded="false">
               <div class="sw-head">
                 <div class="sw-identity">
-                  <img class="sw-logo" src="assets/logos/archicad.svg" alt="Archicad logo" width="44" height="44" />
+                  <img class="sw-logo" src="assets/logos/archicad.svg" alt="Archicad logo" width="42" height="42" />
                   <h3>Archicad</h3>
                 </div>
                 <span class="sw-badge sw-badge-learning">Learning</span>
@@ -232,7 +231,7 @@
               </div>
               <div class="sw-note-panel">
                 <div class="sw-note-inner">
-                  <p>Exploring Archicad’s architect-centric BIM workflow for clean section extraction, material takeoffs, and integrated residential modeling.</p>
+                  <p>Exploring Archicad BIM modeling for integrated 3D plans, live sections, and residential documentation.</p>
                 </div>
               </div>
             </button>
@@ -243,13 +242,13 @@
         <section class="discipline-block reveal" data-discipline="rendering">
           <div class="discipline-header">
             <h2>Rendering &amp; Visualization</h2>
-            <span class="sheet-code">03 / LIGHT &amp; ATMOSPHERE</span>
+            <span class="sheet-code">03 / LIGHT &amp; MATERIAL</span>
           </div>
           <div class="software-grid">
             <button type="button" class="software-card" aria-expanded="false">
               <div class="sw-head">
                 <div class="sw-identity">
-                  <img class="sw-logo" src="assets/logos/d5-render.svg" alt="D5 Render logo" width="44" height="44" />
+                  <img class="sw-logo" src="assets/logos/d5-render.svg" alt="D5 Render logo" width="42" height="42" />
                   <h3>D5 Render</h3>
                 </div>
                 <span class="sw-badge sw-badge-core">Core</span>
@@ -260,7 +259,7 @@
               </div>
               <div class="sw-note-panel">
                 <div class="sw-note-inner">
-                  <p>Primary visualization engine for daylight, golden-hour, and interior material studies — as seen across all Residence in Chitwan progress renders.</p>
+                  <p>Primary visualization engine for daylight, dusk, and interior lighting studies across residential commissions.</p>
                 </div>
               </div>
             </button>
@@ -271,24 +270,24 @@
         <section class="discipline-block reveal" data-discipline="graphics">
           <div class="discipline-header">
             <h2>Graphics, Layout &amp; UI</h2>
-            <span class="sheet-code">04 / PRESENTATION CRAFT</span>
+            <span class="sheet-code">04 / PRESENTATION</span>
           </div>
           <div class="software-grid">
             <button type="button" class="software-card" aria-expanded="false">
               <div class="sw-head">
                 <div class="sw-identity">
-                  <img class="sw-logo" src="assets/logos/photoshop.svg" alt="Adobe Photoshop logo" width="44" height="44" />
+                  <img class="sw-logo" src="assets/logos/photoshop.svg" alt="Adobe Photoshop logo" width="42" height="42" />
                   <h3>Adobe Photoshop</h3>
                 </div>
                 <span class="sw-badge sw-badge-core">Core</span>
               </div>
               <div class="sw-hint">
-                <span>Render Grading &amp; Atmospherics</span>
+                <span>Render Post-Production</span>
                 <span>Tap / Hover</span>
               </div>
               <div class="sw-note-panel">
                 <div class="sw-note-inner">
-                  <p>Used for tonal balance, subtle sky/foliage compositing, and post-production on architectural exterior and interior perspectives.</p>
+                  <p>Color grading, lighting adjustments, context blending, and finishing on architectural exterior and interior renders.</p>
                 </div>
               </div>
             </button>
@@ -296,7 +295,7 @@
             <button type="button" class="software-card" aria-expanded="false">
               <div class="sw-head">
                 <div class="sw-identity">
-                  <img class="sw-logo" src="assets/logos/illustrator.svg" alt="Adobe Illustrator logo" width="44" height="44" />
+                  <img class="sw-logo" src="assets/logos/illustrator.svg" alt="Adobe Illustrator logo" width="42" height="42" />
                   <h3>Adobe Illustrator</h3>
                 </div>
                 <span class="sw-badge sw-badge-core">Core</span>
@@ -307,7 +306,7 @@
               </div>
               <div class="sw-note-panel">
                 <div class="sw-note-inner">
-                  <p>Clean architectural lineweights, climate response diagrams, exploded axonometrics, and presentation sheet typography.</p>
+                  <p>CAD lineweight refinement, climate and circulation diagrams, and presentation board layout.</p>
                 </div>
               </div>
             </button>
@@ -315,18 +314,18 @@
             <button type="button" class="software-card" aria-expanded="false">
               <div class="sw-head">
                 <div class="sw-identity">
-                  <img class="sw-logo" src="assets/logos/figma.svg" alt="Figma logo" width="44" height="44" />
+                  <img class="sw-logo" src="assets/logos/figma.svg" alt="Figma logo" width="42" height="42" />
                   <h3>Figma</h3>
                 </div>
                 <span class="sw-badge sw-badge-core">Core</span>
               </div>
               <div class="sw-hint">
-                <span>Portfolio &amp; Grid Prototyping</span>
+                <span>Layout &amp; Grid Systems</span>
                 <span>Tap / Hover</span>
               </div>
               <div class="sw-note-panel">
                 <div class="sw-note-inner">
-                  <p>Used for planning editorial portfolio layouts, responsive architectural presentation boards, and visual hierarchy systems.</p>
+                  <p>Organizing clean presentation sheets, portfolio grids, and digital interface layouts.</p>
                 </div>
               </div>
             </button>
@@ -337,13 +336,13 @@
         <section class="discipline-block reveal" data-discipline="climate">
           <div class="discipline-header">
             <h2>Climate, Environmental &amp; GIS Analysis</h2>
-            <span class="sheet-code">05 / SITE &amp; PERFORMANCE</span>
+            <span class="sheet-code">05 / SITE &amp; CLIMATE</span>
           </div>
           <div class="software-grid">
             <button type="button" class="software-card" aria-expanded="false">
               <div class="sw-head">
                 <div class="sw-identity">
-                  <img class="sw-logo" src="assets/logos/ladybug.svg" alt="Ladybug Tools logo" width="44" height="44" />
+                  <img class="sw-logo" src="assets/logos/ladybug.svg" alt="Ladybug Tools logo" width="42" height="42" />
                   <h3>Ladybug Tools</h3>
                 </div>
                 <span class="sw-badge sw-badge-core">Core</span>
@@ -354,7 +353,7 @@
               </div>
               <div class="sw-note-panel">
                 <div class="sw-note-inner">
-                  <p>Evaluating sun-path geometry, solar radiation on facades, wind roses, and overhang depth effectiveness in early massing.</p>
+                  <p>Evaluating sun-path angles, facade solar radiation, wind roses, and shading overhang depths during early massing.</p>
                 </div>
               </div>
             </button>
@@ -362,18 +361,18 @@
             <button type="button" class="software-card" aria-expanded="false">
               <div class="sw-head">
                 <div class="sw-identity">
-                  <img class="sw-logo" src="assets/logos/elements.svg" alt="Elements software logo" width="44" height="44" />
+                  <img class="sw-logo" src="assets/logos/elements.svg" alt="Elements software logo" width="42" height="42" />
                   <h3>Elements</h3>
                 </div>
                 <span class="sw-badge sw-badge-core">Core</span>
               </div>
               <div class="sw-hint">
-                <span>EPW Weather Data Inspection</span>
+                <span>EPW Weather Inspection</span>
                 <span>Tap / Hover</span>
               </div>
               <div class="sw-note-panel">
                 <div class="sw-note-inner">
-                  <p>Inspecting and preparing local EPW weather data — temperature swings, humidity, and seasonal solar profiles — prior to passive design modeling.</p>
+                  <p>Inspecting local EPW weather files — temperature ranges, humidity, and seasonal solar profiles — before passive design decisions.</p>
                 </div>
               </div>
             </button>
@@ -381,18 +380,18 @@
             <button type="button" class="software-card" aria-expanded="false">
               <div class="sw-head">
                 <div class="sw-identity">
-                  <img class="sw-logo" src="assets/logos/qgis.svg" alt="QGIS logo" width="44" height="44" />
+                  <img class="sw-logo" src="assets/logos/qgis.svg" alt="QGIS logo" width="42" height="42" />
                   <h3>QGIS</h3>
                 </div>
                 <span class="sw-badge sw-badge-core">Core</span>
               </div>
               <div class="sw-hint">
-                <span>Open Spatial &amp; Terrain Mapping</span>
+                <span>Spatial &amp; Terrain Mapping</span>
                 <span>Tap / Hover</span>
               </div>
               <div class="sw-note-panel">
                 <div class="sw-note-inner">
-                  <p>Extracting contours, slope/aspect layers, drainage corridors, and urban fabric base maps for site context analysis.</p>
+                  <p>Generating topographic contours, slope/aspect layers, drainage lines, and site base maps.</p>
                 </div>
               </div>
             </button>
@@ -400,7 +399,7 @@
             <button type="button" class="software-card" aria-expanded="false">
               <div class="sw-head">
                 <div class="sw-identity">
-                  <img class="sw-logo" src="assets/logos/arcgis.svg" alt="ArcGIS logo" width="44" height="44" />
+                  <img class="sw-logo" src="assets/logos/arcgis.svg" alt="ArcGIS logo" width="42" height="42" />
                   <h3>ArcGIS</h3>
                 </div>
                 <span class="sw-badge sw-badge-core">Core</span>
@@ -411,7 +410,7 @@
               </div>
               <div class="sw-note-panel">
                 <div class="sw-note-inner">
-                  <p>Regional spatial mapping, multi-layer land-use analysis, and topographic cartography for academic urban and site research.</p>
+                  <p>Regional spatial mapping, multi-layer land-use analysis, and topographic cartography for site planning.</p>
                 </div>
               </div>
             </button>
@@ -440,11 +439,9 @@
                 <path d="M35 32 L43.5 40 L42.5 57 L40 41.5 L33.5 34.5 Z"/>
               </g>
             </svg>
-            <span>studio.subhash</span>
+            <span>Subhash k. Raut</span>
           </a>
-          <p>
-            Subhash Kumar Raut — Final-year B.Arch student, Institute of Engineering, Pulchowk Campus, Tribhuvan University, Nepal.
-          </p>
+          <p>Architect based in Nepal — residential design, technical documentation, and 3D visualization (studio.subhash).</p>
         </div>
 
         <nav class="footer-nav" aria-label="Footer navigation">
@@ -465,8 +462,8 @@
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 Subhash Kumar Raut (studio.subhash)</span>
-        <span>https://rautsubhash.com.np</span>
+        <span>© 2026 Subhash k. Raut · studio.subhash</span>
+        <span>https://rautsubhash.com.np · SCALE: NTS</span>
       </div>
     </div>
   </footer>

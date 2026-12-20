@@ -1,6 +1,6 @@
 /* ==========================================================================
-   studio.subhash — Interactive Architectural Lightbox (residence-chitwan.html)
-   Supports zoom, Next/Prev buttons, ArrowLeft/ArrowRight/Escape keys, and mobile swipe.
+   Subhash k. Raut — Architectural Lightbox with 100%–400% Zoom Slider & Pan
+   Supports slider zoom, wheel zoom, mouse/touch drag-to-pan, Arrow keys, Esc.
    ========================================================================== */
 
 (() => {
@@ -13,36 +13,63 @@
   if (!triggers.length) return;
 
   const imgEl = document.getElementById("lbImage");
+  const imgWrap = document.getElementById("lbImgWrap");
+  const stageEl = document.getElementById("lbStage");
   const captionEl = document.getElementById("lbCaption");
   const counterEl = document.getElementById("lbCounter");
   const closeBtn = document.getElementById("lbClose");
   const prevBtn = document.getElementById("lbPrev");
   const nextBtn = document.getElementById("lbNext");
-  const zoomBtn = document.getElementById("lbZoom");
+
+  const zoomSlider = document.getElementById("lbZoomSlider");
+  const zoomReadout = document.getElementById("lbZoomReadout");
+  const zoomOutBtn = document.getElementById("lbZoomOut");
+  const zoomInBtn = document.getElementById("lbZoomIn");
+  const zoomResetBtn = document.getElementById("lbZoomReset");
 
   const items = triggers.map((el) => ({
     src: el.dataset.lightboxSrc,
     alt: el.dataset.lightboxAlt || "",
-    caption: el.dataset.lightboxCaption || "",
-    trigger: el
+    caption: el.dataset.lightboxCaption || ""
   }));
 
   let activeIndex = 0;
   let lastFocused = null;
-  let touchStartX = 0;
-  let touchStartY = 0;
+  let zoomPct = 100;
+  let panX = 0;
+  let panY = 0;
+  let isDragging = false;
+  let dragStartX = 0;
+  let dragStartY = 0;
+  let dragBaseX = 0;
+  let dragBaseY = 0;
+  let swipeStartX = 0;
+  let swipeStartY = 0;
 
-  function setZoom(zoomed) {
-    if (!imgEl || !zoomBtn) return;
-    imgEl.classList.toggle("zoomed", zoomed);
-    zoomBtn.setAttribute("aria-pressed", String(zoomed));
-    zoomBtn.textContent = zoomed ? "100%" : "Zoom";
+  function applyTransform() {
+    if (!imgEl || !imgWrap) return;
+    const scale = zoomPct / 100;
+    if (zoomPct <= 100) {
+      panX = 0;
+      panY = 0;
+    }
+    imgEl.style.transform = `translate3d(${panX}px, ${panY}px, 0) scale(${scale})`;
+    imgWrap.classList.toggle("is-zoomed", zoomPct > 100);
+    if (zoomSlider) zoomSlider.value = String(zoomPct);
+    if (zoomReadout) zoomReadout.textContent = `${zoomPct}%`;
+  }
+
+  function setZoom(nextPct) {
+    zoomPct = Math.min(400, Math.max(100, Math.round(nextPct / 10) * 10));
+    applyTransform();
   }
 
   function renderSlide(index) {
     activeIndex = (index + items.length) % items.length;
     const current = items[activeIndex];
-    setZoom(false);
+    panX = 0;
+    panY = 0;
+    setZoom(100);
     imgEl.src = current.src;
     imgEl.alt = current.alt;
     captionEl.textContent = current.caption;
@@ -62,7 +89,7 @@
     lightbox.classList.remove("open");
     lightbox.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
-    setZoom(false);
+    setZoom(100);
     if (lastFocused && typeof lastFocused.focus === "function") {
       lastFocused.focus();
     }
@@ -70,15 +97,13 @@
 
   triggers.forEach((btn) => {
     btn.addEventListener("click", () => {
-      const idx = Number(btn.dataset.lightboxIndex) || 0;
-      openLightbox(idx);
+      openLightbox(Number(btn.dataset.lightboxIndex) || 0);
     });
   });
 
   document.querySelectorAll("[data-lightbox-open]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const idx = Number(btn.dataset.lightboxOpen) || 0;
-      openLightbox(idx);
+      openLightbox(Number(btn.dataset.lightboxOpen) || 0);
     });
   });
 
@@ -92,34 +117,152 @@
     renderSlide(activeIndex + 1);
   });
 
-  zoomBtn?.addEventListener("click", (e) => {
-    e.stopPropagation();
-    setZoom(!imgEl.classList.contains("zoomed"));
+  zoomSlider?.addEventListener("input", (e) => {
+    setZoom(Number(e.target.value));
   });
 
-  imgEl?.addEventListener("click", (e) => {
+  zoomOutBtn?.addEventListener("click", (e) => {
     e.stopPropagation();
-    setZoom(!imgEl.classList.contains("zoomed"));
+    setZoom(zoomPct - 30);
   });
+
+  zoomInBtn?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    setZoom(zoomPct + 30);
+  });
+
+  zoomResetBtn?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    panX = 0;
+    panY = 0;
+    setZoom(100);
+  });
+
+  /* Double click image to toggle quick 220% zoom or reset */
+  imgEl?.addEventListener("dblclick", (e) => {
+    e.stopPropagation();
+    if (zoomPct > 100) {
+      panX = 0;
+      panY = 0;
+      setZoom(100);
+    } else {
+      setZoom(220);
+    }
+  });
+
+  /* Mouse wheel zoom inside lightbox */
+  stageEl?.addEventListener(
+    "wheel",
+    (e) => {
+      if (!lightbox.classList.contains("open")) return;
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 20 : -20;
+      setZoom(zoomPct + delta);
+    },
+    { passive: false }
+  );
+
+  /* Mouse drag-to-pan when zoomed */
+  imgWrap?.addEventListener("mousedown", (e) => {
+    if (zoomPct <= 100) return;
+    e.preventDefault();
+    isDragging = true;
+    dragStartX = e.clientX;
+    dragStartY = e.clientY;
+    dragBaseX = panX;
+    dragBaseY = panY;
+    imgWrap.classList.add("is-dragging");
+  });
+
+  window.addEventListener("mousemove", (e) => {
+    if (!isDragging) return;
+    panX = dragBaseX + (e.clientX - dragStartX);
+    panY = dragBaseY + (e.clientY - dragStartY);
+    applyTransform();
+  });
+
+  window.addEventListener("mouseup", () => {
+    if (!isDragging) return;
+    isDragging = false;
+    imgWrap?.classList.remove("is-dragging");
+  });
+
+  /* Touch drag-to-pan (when zoomed) or swipe Next/Prev (at 100%) */
+  stageEl?.addEventListener(
+    "touchstart",
+    (e) => {
+      if (e.touches.length !== 1) return;
+      const t = e.touches[0];
+      if (zoomPct > 100) {
+        isDragging = true;
+        dragStartX = t.clientX;
+        dragStartY = t.clientY;
+        dragBaseX = panX;
+        dragBaseY = panY;
+      } else {
+        swipeStartX = t.clientX;
+        swipeStartY = t.clientY;
+      }
+    },
+    { passive: true }
+  );
+
+  stageEl?.addEventListener(
+    "touchmove",
+    (e) => {
+      if (!isDragging || zoomPct <= 100 || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      panX = dragBaseX + (t.clientX - dragStartX);
+      panY = dragBaseY + (t.clientY - dragStartY);
+      applyTransform();
+    },
+    { passive: true }
+  );
+
+  stageEl?.addEventListener(
+    "touchend",
+    (e) => {
+      if (isDragging) {
+        isDragging = false;
+        return;
+      }
+      if (!lightbox.classList.contains("open") || zoomPct > 100) return;
+      if (e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - swipeStartX;
+      const dy = e.changedTouches[0].clientY - swipeStartY;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        if (dx < 0) renderSlide(activeIndex + 1);
+        else renderSlide(activeIndex - 1);
+      }
+    },
+    { passive: true }
+  );
 
   closeBtn?.addEventListener("click", closeLightbox);
 
-  /* Tap dark backdrop around image to close */
+  /* Click dark backdrop outside image to close */
   lightbox.addEventListener("click", (e) => {
-    if (e.target === lightbox || e.target.classList.contains("lightbox-stage")) {
+    if (e.target === lightbox || e.target === stageEl || e.target === imgWrap) {
       closeLightbox();
     }
   });
 
-  /* Keyboard controls */
+  /* Keyboard shortcuts */
   window.addEventListener("keydown", (e) => {
     if (!lightbox.classList.contains("open")) return;
     if (e.key === "Escape") closeLightbox();
     else if (e.key === "ArrowLeft") renderSlide(activeIndex - 1);
     else if (e.key === "ArrowRight") renderSlide(activeIndex + 1);
+    else if (e.key === "+" || e.key === "=") setZoom(zoomPct + 25);
+    else if (e.key === "-") setZoom(zoomPct - 25);
+    else if (e.key === "0") {
+      panX = 0;
+      panY = 0;
+      setZoom(100);
+    }
   });
 
-  /* Drawing sheet category filtering (Plans / Section & Elevations / Structural) */
+  /* Drawing sheet category filtering */
   const drawFilters = Array.from(document.querySelectorAll("[data-draw-filter]"));
   const drawCards = Array.from(document.querySelectorAll("[data-draw-cat]"));
   const drawCount = document.getElementById("drawingCount");
@@ -143,31 +286,4 @@
       }
     });
   });
-
-  /* Mobile swipe navigation (OnePlus 9RT friendly) */
-  lightbox.addEventListener(
-    "touchstart",
-    (e) => {
-      if (e.touches.length === 1) {
-        touchStartX = e.touches[0].clientX;
-        touchStartY = e.touches[0].clientY;
-      }
-    },
-    { passive: true }
-  );
-
-  lightbox.addEventListener(
-    "touchend",
-    (e) => {
-      if (!lightbox.classList.contains("open") || imgEl.classList.contains("zoomed")) return;
-      if (e.changedTouches.length !== 1) return;
-      const dx = e.changedTouches[0].clientX - touchStartX;
-      const dy = e.changedTouches[0].clientY - touchStartY;
-      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
-        if (dx < 0) renderSlide(activeIndex + 1);
-        else renderSlide(activeIndex - 1);
-      }
-    },
-    { passive: true }
-  );
 })();

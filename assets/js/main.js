@@ -1,5 +1,5 @@
 /* ==========================================================================
-   studio.subhash — Shared Navigation, Clipboard, Scroll-Reveal & Mobile Drawer
+   Subhash k. Raut (studio.subhash) — Shared Nav, Blueprint Toggle & Clipboard
    ========================================================================== */
 
 (() => {
@@ -16,10 +16,33 @@
     toast.textContent = message;
     toast.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 2300);
   };
 
-  /* 2. Mobile slide-out drawer navigation */
+  /* 2. Blueprint Polarity Switch (Drafting Vellum <-> Classic Cyanotype Blue) */
+  const bpBtn = $("#blueprintToggle");
+  const savedMode = localStorage.getItem("subhash-blueprint-mode");
+  if (savedMode === "cyanotype") {
+    document.documentElement.setAttribute("data-blueprint", "cyanotype");
+    if (bpBtn) bpBtn.textContent = "Vellum Sheet";
+  }
+
+  bpBtn?.addEventListener("click", () => {
+    const isCyan = document.documentElement.getAttribute("data-blueprint") === "cyanotype";
+    const next = isCyan ? "vellum" : "cyanotype";
+    if (next === "cyanotype") {
+      document.documentElement.setAttribute("data-blueprint", "cyanotype");
+      bpBtn.textContent = "Vellum Sheet";
+      window.showStudioToast("Cyanotype blueprint mode enabled");
+    } else {
+      document.documentElement.removeAttribute("data-blueprint");
+      bpBtn.textContent = "Cyanotype";
+      window.showStudioToast("Drafting vellum sheet enabled");
+    }
+    localStorage.setItem("subhash-blueprint-mode", next);
+  });
+
+  /* 3. Mobile slide-out drawer navigation */
   const menuBtn = $("#menuBtn");
   const siteNav = $("#siteNav");
   const backdrop = $("#drawerBackdrop");
@@ -50,7 +73,7 @@
     }
   });
 
-  /* 3. One-click Copy Phone Number (+977 9761979356) */
+  /* 4. One-click Copy Phone Number (+977 9761979356) */
   const VERIFIED_PHONE = "+977 9761979356";
 
   $$("[data-copy-phone]").forEach((btn) => {
@@ -96,7 +119,7 @@
     });
   });
 
-  /* 4. Tracing-paper scroll reveal */
+  /* 5. Blueprint sheet scroll reveal */
   const revealEls = $$(".reveal");
   if (revealEls.length) {
     if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -109,7 +132,7 @@
             }
           });
         },
-        { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+        { threshold: 0.08, rootMargin: "0px 0px -20px 0px" }
       );
       revealEls.forEach((el) => observer.observe(el));
     } else {
